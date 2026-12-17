@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>البداية السهلة | SLP / ADHAM SALLOUM</title>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #0f172a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --gold: #f59e0b;
+      --gold-dark: #d97706;
+      --green: #10b981;
+      --error: #ef4444;
+      --border: #e2e8f0;
+      --shadow: 0 20px 60px rgba(15, 23, 42, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', 'Tahoma', 'Arial', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    .app-container {
+      width: 100%;
+      max-width: 700px;
+      background: var(--card);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .app-header {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+      padding: 24px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-header::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 60%);
+      animation: rotate 10s linear infinite;
+    }
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .app-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .app-header p {
+      font-size: 14px;
+      opacity: 0.95;
+      position: relative;
+    }
+    .app-header .badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.25);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      position: relative;
+    }
+    
+    .app-body { padding: 24px; }
+    
+    /* شريط التبويبات */
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 16px;
+    }
+    .mode-tab {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .mode-tab.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    
+    /* شاشة البداية */
+    .welcome-screen {
+      text-align: center;
+      padding: 20px;
+    }
+    .welcome-screen .hero {
+      font-size: 100px;
+      margin-bottom: 20px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .welcome-screen h2 {
+      font-size: 24px;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+    .welcome-screen p {
+      color: #64748b;
+      font-size: 15px;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+    .steps-list {
+      text-align: right;
+      background: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      border-right: 4px solid var(--primary);
+    }
+    .steps-list li {
+      margin-bottom: 8px;
+      font-size: 14px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .steps-list li::before {
+      content: '✨';
+      font-size: 16px;
+    }
+    
+    /* لوحة التحكم */
+    .control-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .control-group {
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+    }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    
+    /* شريط النجوم */
+    .stars-bar {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 20px;
+      border: 2px solid var(--gold);
+    }
+    .stars-bar .label {
+      font-size: 13px;
+      color: #92400e;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .stars-bar .count {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--gold-dark);
+    }
+    .stars-bar .stars {
+      font-size: 20px;
+      letter-spacing: 4px;
+      margin-top: 4px;
+    }
+    
+    /* الشخصية التفاعلية */
+    .character-stage {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #e0e7ff, #f0f9ff);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .character-stage .hero-emoji {
+      font-size: 100px;
+      transition: transform 0.3s;
+    }
+    .character-stage .hero-emoji.happy { animation: jump 0.5s ease; }
+    @keyframes jump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.15); }
+    }
+    
+    /* التصور البصري */
+    .visual-cue {
+      position: absolute;
+      bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .breath-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #10b981, #059669);
+      opacity: 0.3;
+      transition: all 0.3s ease;
+    }
+    .breath-circle.active {
+      opacity: 1;
+      transform: scale(1.5);
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
+    }
+    .voice-wave {
+      height: 50px;
+      width: 0;
+      background: linear-gradient(90deg, var(--gold), #fbbf24);
+      border-radius: 25px;
+      transition: all 0.2s ease;
+    }
+    .voice-wave.active {
+      width: 100px;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.6);
+    }
+    
+    /* شريط التقدم */
+    .progress-container {
+      background: #f1f5f9;
+      border-radius: 25px;
+      padding: 4px;
+      margin-bottom: 20px;
+      height: 40px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid var(--border);
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 20px;
+      transition: width 0.3s ease;
+      display: flex;
+    }
+    #hBar {
+      background: linear-gradient(90deg, #10b981, #34d399);
+      height: 100%;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+    #voiceBar {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      height: 100%;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+    
+    /* الأزرار */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      flex: 1;
+      padding: 18px;
+      border: none;
+      border-radius: 20px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-start {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+    }
+    .btn-start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.5);
+    }
+    .btn-start:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-stop {
+      background: linear-gradient(135deg, var(--error), #dc2626);
+      color: white;
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+      flex: 0.4;
+    }
+    .btn-model {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: white;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+      margin-bottom: 16px;
+      font-size: 16px;
+      padding: 14px;
+    }
+    
+    /* النوافذ المنبثقة */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .overlay.show { display: flex; }
+    .overlay-card {
+      background: white;
+      padding: 40px;
+      border-radius: 24px;
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      animation: popIn 0.4s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .overlay-card .big-emoji {
+      font-size: 100px;
+      margin-bottom: 20px;
+    }
+    .overlay-card h2 {
+      color: var(--secondary);
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    
+    /* تقرير */
+    .report-box {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 20px;
+      text-align: right;
+      display: none;
+    }
+    .report-box h3 {
+      color: var(--secondary);
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+    .report-box p {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    
+    /* DEBUG */
+    #debug {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 12px;
+      font-family: monospace;
+      background: #f1f5f9;
+      padding: 8px;
+      border-radius: 8px;
+      display: none;
+      text-align: center;
+    }
+    
+    /* mic setup */
+    .mic-setup {
+      display: none;
+      margin-bottom: 16px;
+      text-align: right;
+    }
+    .mic-setup label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--secondary);
+    }
+    .mic-setup select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      background: white;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: #94a3b8;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+    
+    @media print {
+      body { background: white; }
+      .btn-row, .control-panel, .mode-tabs, .app-header, .footer, .progress-container, .character-stage { display: none !important; }
+      .report-box { display: block !important; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="app-header">
+    <h1>🌬️ البداية السهلة</h1>
+    <p>تدريب على بدء النطق بنفس هادئ (h) قبل الكلمة</p>
+    <span class="badge">SLP / ADHAM SALLOUM</span>
+  </div>
+  
+  <div class="app-body">
+    <!-- تبويبات -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="childModeBtn" onclick="setMode('child')">👶 وضع الطفل</button>
+      <button class="mode-tab" id="therapistModeBtn" onclick="setMode('therapist')">👨‍⚕️ وضع الأخصائي</button>
+    </div>
+    
+    <!-- إعداد الميكروفون (للوضع الأخصائي) -->
+    <div class="mic-setup" id="micSetup">
+      <label>🎤 اختر الميكروفون:</label>
+      <select id="micSelect">
+        <option value="">جاري الاكتشاف...</option>
+      </select>
+    </div>
+    
+    <!-- شاشة الترحيب -->
+    <div class="welcome-screen" id="welcomeScreen">
+      <div class="hero">🌬️</div>
+      <h2>مرحباً بك في مهمة البداية السهلة</h2>
+      <p>ساعد الطفل على بدء النطق بنفس هادئ قبل الكلمة</p>
+      <ul class="steps-list">
+        <li>خذ نفساً هادئاً وقل "هـــ" (h) بلطف</li>
+        <li>ثم انطق الكلمة التي تريدها</li>
+        <li>اجمع النجوم حتى تصل إلى الهدف!</li>
+      </ul>
+    </div>
+    
+    <!-- لوحة التحكم -->
+    <div class="control-panel" id="controlPanel" style="display: none;">
+      <div class="control-group">
+        <div class="label-row"><span>مدة النفس (h):</span><span id="hVal">0.2s</span></div>
+        <input type="range" id="hSlider" min="0.1" max="2.0" step="0.1" value="0.2">
+      </div>
+      <div class="control-group">
+        <div class="label-row"><span>مدة الكلمة:</span><span id="vVal">0.3s</span></div>
+        <input type="range" id="vSlider" min="0.1" max="1.0" step="0.1" value="0.3">
+      </div>
+      <div class="control-group" style="grid-column: span 2;">
+        <div class="label-row"><span>عدد النجوم المطلوبة:</span><span id="goalVal">5</span></div>
+        <input type="range" id="goalSlider" min="1" max="20" step="1" value="5">
+      </div>
+    </div>
+    
+    <!-- نموذج صوتي -->
+    <button class="btn btn-model" id="modelBtn" onclick="playModel()">🔊 استمع إلى النموذج الصوتي</button>
+    
+    <!-- شريط النجوم -->
+    <div class="stars-bar">
+      <div class="label">🌟 النجوم التي جمعتها</div>
+      <div class="count" id="starCount">0 / 5</div>
+      <div class="stars" id="starDisplay">☆☆☆☆☆</div>
+    </div>
+    
+    <!-- الشخصية التفاعلية -->
+    <div class="character-stage">
+      <div class="hero-emoji" id="heroEmoji">😊</div>
+      <div class="visual-cue">
+        <div class="breath-circle" id="breathCircle"></div>
+        <div class="voice-wave" id="voiceWave"></div>
+      </div>
+    </div>
+    
+    <!-- شريط التقدم -->
+    <div class="progress-container">
+      <div id="hBar"></div>
+      <div id="voiceBar"></div>
+    </div>
+    
+    <!-- الأزرار -->
+    <div class="btn-row">
+      <button class="btn btn-start" id="startBtn">🎤 بدء المهمة</button>
+      <button class="btn btn-stop" id="stopBtn">⏹️</button>
+    </div>
+    
+    <!-- Debug -->
+    <div id="debug">في وضع الاستعداد</div>
+    
+    <!-- تقرير -->
+    <div class="report-box" id="reportBox">
+      <h3>📊 تقرير الجلسة</h3>
+      <div id="reportContent"></div>
+    </div>
+  </div>
+  
+  <div class="footer">SLP / ADHAM SALLOUM — أخصائي تقويم الكلام واللغة</div>
+</div>
+
+<!-- شاشة الفوز -->
+<div class="overlay" id="victoryOverlay">
+  <div class="overlay-card">
+    <div class="big-emoji">🏆</div>
+    <h2>🎉 أحسنت! لقد أنجزت المهمة</h2>
+    <p style="color: #64748b; margin: 10px 0;">لقد جمعت <b id="finalStars">0</b> نجمة!</p>
+    <div style="display: flex; gap: 10px; margin-top: 20px;">
+      <button class="btn btn-start" onclick="location.reload()" style="flex: 1;">🔄 جلسة جديدة</button>
+      <button class="btn btn-model" onclick="printReport()" style="flex: 1; margin: 0;">📄 تقرير</button>
+    </div>
+  </div>
+</div>
+
+<!-- شاشة المعايرة -->
+<div class="overlay" id="calibOverlay">
+  <div class="overlay-card">
+    <div class="big-emoji">🤫</div>
+    <h2>جاري المعايرة...</h2>
+    <p style="color: #64748b; margin-top: 10px;">يرجى إبقاء البيئة هادئة</p>
+  </div>
+</div>
+
+<script>
+  let audioCtx, analyser, freqData, active = false;
+  let currentStars = 0, noiseFloor = 10;
+  let phase = "IDLE";
+  let hStartTime = 0, vStartTime = 0, waitStartTime = 0;
+  let mode = 'child';
+  let selectedDeviceId = null;
+  let successCount = 0, attemptCount = 0;
+
+  const hSlider = document.getElementById('hSlider');
+  const vSlider = document.getElementById('vSlider');
+  const goalSlider = document.getElementById('goalSlider');
+  const hBar = document.getElementById('hBar');
+  const voiceBar = document.getElementById('voiceBar');
+  const heroEmoji = document.getElementById('heroEmoji');
+  const debug = document.getElementById('debug');
+  const micSelect = document.getElementById('micSelect');
+  const micSetup = document.getElementById('micSetup');
+  const breathCircle = document.getElementById('breathCircle');
+  const voiceWave = document.getElementById('voiceWave');
+  const welcomeScreen = document.getElementById('welcomeScreen');
+  const controlPanel = document.getElementById('controlPanel');
+
+  // ============== النموذج الصوتي ==============
+  function playModel() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    
+    const now = audioCtx.currentTime;
+    const duration = 0.5;
+    const bufferSize = audioCtx.sampleRate * duration;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * 0.15;
+    }
+    const source = audioCtx.createBufferSource();
+    source.buffer = buffer;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1500;
+    filter.Q.value = 2;
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(0.5, now + 0.05);
+    gain.gain.linearRampToValueAtTime(0, now + duration);
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+    source.start(now);
+    source.stop(now + duration);
+    
+    breathCircle.classList.add('active');
+    setTimeout(() => breathCircle.classList.remove('active'), duration * 1000);
+  }
+
+  // ============== قائمة الميكروفونات ==============
+  async function listMics() {
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const mics = devices.filter(d => d.kind === 'audioinput');
+      micSelect.innerHTML = '';
+      if (mics.length === 0) {
+        micSelect.innerHTML = '<option value="">لا توجد ميكروفونات</option>';
+        return;
+      }
+      mics.forEach((mic, idx) => {
+        const opt = document.createElement('option');
+        opt.value = mic.deviceId;
+        opt.textContent = mic.label || `ميكروفون ${idx + 1}`;
+        micSelect.appendChild(opt);
+      });
+      selectedDeviceId = mics[0].deviceId;
+    } catch (e) {
+      micSelect.innerHTML = '<option value="">خطأ في الاكتشاف</option>';
+    }
+  }
+
+  micSelect.onchange = () => { selectedDeviceId = micSelect.value; };
+
+  // ============== وضع الأخصائي / الطفل ==============
+  function setMode(m) {
+    mode = m;
+    document.getElementById('childModeBtn').classList.toggle('active', m === 'child');
+    document.getElementById('therapistModeBtn').classList.toggle('active', m === 'therapist');
+    controlPanel.style.display = m === 'therapist' ? 'grid' : 'none';
+    micSetup.style.display = m === 'therapist' ? 'block' : 'none';
+    debug.style.display = m === 'therapist' ? 'block' : 'none';
+  }
+
+  hSlider.oninput = () => document.getElementById('hVal').innerText = hSlider.value + 's';
+  vSlider.oninput = () => document.getElementById('vVal').innerText = vSlider.value + 's';
+  goalSlider.oninput = () => { document.getElementById('goalVal').innerText = goalSlider.value; updateStars(); };
+
+  function updateStars() {
+    const total = parseInt(goalSlider.value);
+    document.getElementById('starCount').innerText = `${currentStars} / ${total}`;
+    let stars = '';
+    for (let i = 0; i < total; i++) {
+      stars += i < currentStars ? '⭐' : '☆';
+    }
+    document.getElementById('starDisplay').innerText = stars;
+  }
+
+  function resetSystem() {
+    phase = "IDLE";
+    hStartTime = 0; vStartTime = 0; waitStartTime = 0;
+    hBar.style.width = '0%';
+    voiceBar.style.width = '0%';
+    heroEmoji.innerText = '😊';
+    breathCircle.classList.remove('active');
+    voiceWave.classList.remove('active');
+  }
+
+  // ============== الاحتفال ==============
+  function celebrate() {
+    const emojis = ['🎉', '⭐', '🌟', '✨', '🎊'];
+    for (let i = 0; i < 15; i++) {
+      const el = document.createElement('div');
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.position = 'fixed';
+      el.style.fontSize = '30px';
+      el.style.left = Math.random() * window.innerWidth + 'px';
+      el.style.top = Math.random() * window.innerHeight + 'px';
+      el.style.pointerEvents = 'none';
+      el.style.zIndex = '9999';
+      el.style.animation = 'pop 0.8s ease-out forwards';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1000);
+    }
+  }
+
+  // ============== بدء التسجيل ==============
+  async function start() {
+    if (active) return;
+    active = true;
+    document.getElementById('startBtn').disabled = true;
+    welcomeScreen.style.display = 'none';
+    document.getElementById('calibOverlay').classList.add('show');
+
+    try {
+      const constraints = {
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+          ...(selectedDeviceId ? { deviceId: { exact: selectedDeviceId } } : {})
+        }
+      };
+      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      const source = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048;
+      source.connect(analyser);
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+
+      setTimeout(() => {
+        let sum = 0;
+        for (let i = 0; i < 30; i++) {
+          analyser.getByteFrequencyData(freqData);
+          sum += freqData.reduce((a, b) => a + b, 0) / freqData.length;
+        }
+        noiseFloor = sum / 30;
+        document.getElementById('calibOverlay').classList.remove('show');
+        update();
+      }, 1500);
+    } catch (err) {
+      alert('خطأ في الوصول إلى الميكروفون: ' + err.message);
+      active = false;
+      document.getElementById('startBtn').disabled = false;
+      document.getElementById('calibOverlay').classList.remove('show');
+    }
+  }
+
+  // ============== التحليل ==============
+  function update() {
+    if (!active) return;
+    requestAnimationFrame(update);
+    analyser.getByteFrequencyData(freqData);
+
+    let low = 0;
+    for (let i = 4; i < 14; i++) low += freqData[i];
+    low /= 10;
+
+    let midBreath = 0;
+    for (let i = 37; i < 116; i++) midBreath += freqData[i];
+    midBreath /= 79;
+
+    let highBreath = 0;
+    for (let i = 139; i < 370; i++) highBreath += freqData[i];
+    highBreath /= 231;
+
+    let totalBreath = (midBreath * 0.8) + (highBreath * 0.2);
+
+    const allowH = (totalBreath > (noiseFloor + 0.1)) && totalBreath > (low * 0.7);
+    const allowV = low > (noiseFloor + 5) && low > (totalBreath * 1.3);
+
+    debug.innerText = `B: ${totalBreath.toFixed(2)} | V: ${low.toFixed(1)} | Floor: ${noiseFloor.toFixed(2)}`;
+
+    switch (phase) {
+      case "IDLE":
+        if (allowH && !allowV) {
+          phase = "BREATHING";
+          hStartTime = performance.now();
+          attemptCount++;
+          breathCircle.classList.add('active');
+          heroEmoji.innerText = '🌬️';
+        }
+        break;
+
+      case "BREATHING":
+        if (allowV && low > (noiseFloor + 15)) { resetSystem(); return; }
+        if (allowH) {
+          let elapsed = (performance.now() - hStartTime) / 1000;
+          let goal = parseFloat(hSlider.value);
+          hBar.style.width = Math.min((elapsed / goal) * 50, 50) + '%';
+          if (elapsed >= goal) {
+            phase = "WAITING_FOR_VOICE";
+            waitStartTime = performance.now();
+            breathCircle.classList.remove('active');
+          }
+        } else {
+          resetSystem();
+        }
+        break;
+
+      case "WAITING_FOR_VOICE":
+        let waitElapsed = (performance.now() - waitStartTime) / 1000;
+        heroEmoji.innerText = '⏳';
+        if (allowV) {
+          phase = "VOICING";
+          vStartTime = performance.now();
+          voiceWave.classList.add('active');
+        } else if (waitElapsed > 0.4) {
+          resetSystem();
+        }
+        break;
+
+      case "VOICING":
+        if (allowV) {
+          let elapsed = (performance.now() - vStartTime) / 1000;
+          let goal = parseFloat(vSlider.value);
+          voiceBar.style.width = Math.min((elapsed / goal) * 50, 50) + '%';
+          heroEmoji.innerText = '🥳';
+          if (elapsed >= goal) {
+            currentStars++;
+            successCount++;
+            updateStars();
+            celebrate();
+            if (currentStars >= parseInt(goalSlider.value)) {
+              document.getElementById('finalStars').textContent = currentStars;
+              document.getElementById('victoryOverlay').classList.add('show');
+              active = false;
+              showReport();
+            } else {
+              resetSystem();
+            }
+          }
+        } else {
+          resetSystem();
+        }
+        break;
+    }
+  }
+
+  // ============== التقرير ==============
+  function showReport() {
+    const rate = attemptCount > 0 ? Math.round((successCount / attemptCount) * 100) : 0;
+    document.getElementById('reportContent').innerHTML = `
+      <p><b>عدد المحاولات:</b> ${attemptCount}</p>
+      <p><b>عدد النجاحات:</b> ${successCount}</p>
+      <p><b>نسبة النجاح:</b> ${rate}%</p>
+      <p><b>مدة النفس (h):</b> ${hSlider.value} ثانية</p>
+      <p><b>مدة الكلمة:</b> ${vSlider.value} ثانية</p>
+      <p><b>تاريخ الجلسة:</b> ${new Date().toLocaleString('ar-EG')}</p>
+    `;
+    document.getElementById('reportBox').style.display = 'block';
+  }
+
+  function printReport() {
+    const content = document.getElementById('reportContent').innerHTML;
+    const w = window.open('', '_blank');
+    w.document.write(`
+      <html dir="rtl"><head><title>تقرير البداية السهلة</title>
+      <style>body{font-family:Cairo,sans-serif;padding:20px;} h1{color:#0f172a;} .footer{text-align:center;margin-top:40px;font-size:12px;color:#64748b;}</style>
+      </head><body>
+      <h1>تقرير جلسة البداية السهلة (Easy Onset)</h1>
+      <p><b>الأخصائي:</b> SLP / ADHAM SALLOUM — أخصائي تقويم الكلام واللغة</p>
+      <p><b>تاريخ الجلسة:</b> ${new Date().toLocaleString('ar-EG')}</p>
+      ${content}
+      <p class="footer">SLP / ADHAM SALLOUM — أخصائي تقويم الكلام واللغة</p>
+      </body></html>
+    `);
+    w.document.close();
+    w.print();
+  }
+
+  // ============== التهيئة ==============
+  document.getElementById('startBtn').onclick = start;
+  document.getElementById('stopBtn').onclick = () => {
+    if (confirm('هل تريد إيقاف الجلسة؟')) location.reload();
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setMode('child');
+    updateStars();
+    listMics();
+  });
+</script>
+</body>
+</html>
